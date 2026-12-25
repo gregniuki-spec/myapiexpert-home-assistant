@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC helper</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header>
+  <h1>PC helper</h1>
+  <label for="choose" class="hide">Expert</label>
+  <select id="choose" hidden></select>
+  <span id="status" role="status"></span>
+  <button id="stop" class="stop" hidden>Stop</button>
+  <button id="fresh">New task</button>
+  <button id="toggle" aria-expanded="false" aria-controls="settings">Settings</button>
+</header>
+<main>
+  <p id="problem" role="alert" hidden></p>
+
+  <section id="settings" hidden>
+    <h2>Your experts</h2>
+    <ul id="experts"></ul>
+    <form id="connect">
+      <label>Short name <input name="expert" autocomplete="off" spellcheck="false" placeholder="pc-files-1a2b3c4d"></label>
+      <label>Key <input name="new_key" type="password" autocomplete="off" placeholder="Paste the key"></label>
+      <button>Add expert</button>
+    </form>
+    <p class="hint">Make experts and keys on myapiexpert.com under <span class="pc">PC experts</span><span class="addon">Home experts</span>. Use a key only here, with a monthly limit. <span class="pc">Windows locks it for your user account.</span><span class="addon">It is kept in the folder of this add-on, and in backups of Home Assistant that include it.</span> Never put it on a website. Several small experts work better than one for everything: each has its own folders or devices.</p>
+
+    <div id="home" hidden>
+    <form id="connect_home" class="pc">
+      <h2>Home Assistant</h2>
+      <p id="connected" class="hint"></p>
+      <label>Address <input name="url" autocomplete="off" spellcheck="false" placeholder="http://homeassistant.local:8123"></label>
+      <label>Access token <input name="new_token" type="password" autocomplete="off" placeholder="Paste the token"></label>
+      <button>Connect</button>
+      <p class="hint">In Home Assistant, open your profile, then Security, and make a long-lived access token. It can do whatever your account can do, so Windows locks it here and it never goes to the AI service.</p>
+    </form>
+    <h2>Devices the expert may use</h2>
+    <p class="hint">Tick only what it needs. Names and states of these devices go to the AI service. "Only look" lets it see a device but never change it. "Always ask me" makes it wait for your yes every time. Unlocking, opening and switching an alarm off always ask.</p>
+    <div class="row"><button type="button" id="load">Show devices</button> <label class="find">Find <input id="find" autocomplete="off"></label></div>
+    <div id="devices"></div>
+    <button type="button" id="share" class="yes" hidden>Save devices</button>
+    </div>
+
+    <div id="own">
+    <h2>Folders <span class="who"></span> may use</h2>
+    <ul id="folders"></ul>
+    <form id="folder"><label>Folder <input name="path" autocomplete="off" spellcheck="false" placeholder="C:\Users\you\Documents\Invoices"></label> <button>Share folder</button></form>
+    <p class="hint">In File Explorer, right-click the folder and choose Copy as path. What the expert reads there goes to the AI service, so leave out folders with private papers.</p>
+
+    <div id="starts">
+    <h2>Programs <span class="who"></span> may start</h2>
+    <ul id="programs"></ul>
+    <form id="program">
+      <label>Name <input name="name" autocomplete="off" placeholder="Notepad"></label>
+      <label>Program or .bat task <input name="path" autocomplete="off" spellcheck="false" placeholder="C:\Windows\System32\notepad.exe"></label>
+      <label class="tick"><input type="checkbox" name="takes_file"> It may open a file with it</label>
+      <label class="tick"><input type="checkbox" name="task"> It is a task: wait until it ends and tell the expert the result</label>
+      <button>Allow program</button>
+    </form>
+    </div>
+    </div>
+  </section>
+
+  <section id="talk" aria-live="polite">
+    <p id="hello" class="hint"><span class="house">Say what you want done, for example "Close the blinds and turn off all lights downstairs" or "Is every door locked?". It asks you before it unlocks or opens anything. It is not a smoke alarm or a security system: in danger call the emergency number.</span><span class="files">Say what you want done, for example "Put the totals of all invoices into one table" or "Sort these photos into a folder for each month". It asks you before it changes, opens or starts anything, and it never deletes files.</span></p>
+  </section>
+
+  <section id="approval" hidden aria-labelledby="summary">
+    <h2 id="summary"></h2>
+    <pre id="details" tabindex="0"></pre>
+    <button id="yes" class="yes">Yes, do it</button> <button id="no">No</button>
+  </section>
+
+  <form id="ask">
+    <label for="text" class="hide">What should be done?</label>
+    <textarea id="text" rows="3" placeholder="What should be done?"></textarea>
+    <button class="yes">Send</button>
+  </form>
+  <p class="hint"><span id="cost"></span> A list of everything it did is kept in <span id="list"></span></p>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

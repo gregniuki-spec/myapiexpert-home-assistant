@@ -1,0 +1,293 @@
+{
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "list_files",
+    "description": "Look for files and folders on the PC. Without a folder it names the shared folders and the allowed programs.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "folder": {
+       "type": "string",
+       "description": "Shared folder, or a folder in it"
+      },
+      "search": {
+       "type": "string",
+       "description": "Only names with these words, or an ending such as .pdf"
+      },
+      "subfolders": {
+       "type": "boolean",
+       "description": "true: look in all folders below too"
+      },
+      "sort": {
+       "type": "string",
+       "enum": [
+        "name",
+        "newest",
+        "largest"
+       ],
+       "description": "name when left out"
+      }
+     },
+     "required": []
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "read_file",
+    "description": "Read the text of a file: text, CSV, PDF, Word (docx) or Excel (xlsx).",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Starts with the name of a shared folder, for example Invoices/2026/march.pdf"
+      },
+      "from_character": {
+       "type": "integer",
+       "description": "For the next part of a long file"
+      }
+     },
+     "required": [
+      "path"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "write_file",
+    "description": "Write a new text, CSV, Word or web page file. CSV opens in Excel. The owner sees the whole text and approves it first. New folders are made when needed.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Starts with the name of a shared folder, for example Invoices/2026/march.pdf. Endings: txt md csv docx html css json xml ics"
+      },
+      "content": {
+       "type": "string",
+       "description": "The whole text. In docx, \"# \" starts a heading and \"- \" a point"
+      },
+      "mode": {
+       "type": "string",
+       "enum": [
+        "create",
+        "replace",
+        "append"
+       ],
+       "description": "create (when left out) never overwrites. replace writes the whole file again. append adds to the end"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "edit_file",
+    "description": "Change parts of a text, CSV, Word (docx) or web page file and leave the rest as it is. Better than writing a whole file again. Read the file first. In a Word file each change stays within one paragraph. The owner approves it first, so send all changes to a file in one call.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Starts with the name of a shared folder, for example Invoices/2026/march.pdf"
+      },
+      "changes": {
+       "type": "array",
+       "description": "The changes, one after another",
+       "items": {
+        "type": "object",
+        "properties": {
+         "find": {
+          "type": "string",
+          "description": "The text as it is now, copied exactly, long enough to be in the file only once"
+         },
+         "replace": {
+          "type": "string",
+          "description": "The new text for this place. Empty takes it out"
+         }
+        },
+        "required": [
+         "find",
+         "replace"
+        ]
+       }
+      }
+     },
+     "required": [
+      "path",
+      "changes"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "move_files",
+    "description": "Rename files or move them to another folder, up to 200 at once. Nothing is overwritten. The owner approves the list first, so send all moves of a task in one call.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "moves": {
+       "type": "array",
+       "description": "The files",
+       "items": {
+        "type": "object",
+        "properties": {
+         "from": {
+          "type": "string",
+          "description": "Starts with the name of a shared folder, for example Invoices/2026/march.pdf"
+         },
+         "to": {
+          "type": "string",
+          "description": "The full new path with the file name and the same ending"
+         }
+        },
+        "required": [
+         "from",
+         "to"
+        ]
+       }
+      }
+     },
+     "required": [
+      "moves"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "open_file",
+    "description": "Open a document, picture, song or film on the owner's screen in its usual program.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Starts with the name of a shared folder, for example Invoices/2026/march.pdf"
+      }
+     },
+     "required": [
+      "path"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "open_folder",
+    "description": "Show a folder in a window on the owner's screen.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "folder": {
+       "type": "string",
+       "description": "Shared folder, or a folder in it"
+      }
+     },
+     "required": [
+      "folder"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "run_program",
+    "description": "Start a program or a ready-made task that the owner has allowed. list_files without a folder names them.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "program": {
+       "type": "string",
+       "description": "Its name, exactly as listed"
+      },
+      "file": {
+       "type": "string",
+       "description": "A file to open with it, only when the program takes one. Starts with the name of a shared folder, for example Invoices/2026/march.pdf"
+      }
+     },
+     "required": [
+      "program"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "save_made_file",
+    "description": "Save the newest picture or music that you made in this chat into a shared folder.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Starts with the name of a shared folder, for example Invoices/2026/march.pdf. Pictures end in .jpg or .png, music in .mp3"
+      }
+     },
+     "required": [
+      "path"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "pc_info",
+    "description": "Free disk space, memory and the Windows version of the PC.",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "required": []
+    }
+   }
+  }
+ ],
+ "kinds": {
+  "files": [
+   "list_files",
+   "read_file",
+   "write_file",
+   "edit_file",
+   "move_files",
+   "open_file",
+   "open_folder",
+   "run_program",
+   "pc_info"
+  ],
+  "website": [
+   "list_files",
+   "read_file",
+   "write_file",
+   "edit_file",
+   "open_folder",
+   "save_made_file"
+  ],
+  "posts": [
+   "list_files",
+   "read_file",
+   "write_file",
+   "edit_file",
+   "open_file",
+   "open_folder",
+   "save_made_file"
+  ]
+ }
+}
